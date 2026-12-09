@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Asesmen Sumatif Kelas 4</title>
+<style>
+:root{--blue:#174b83;--light:#edf4fb;--green:#239447;--red:#d94b4b;--orange:#ed9c25;--gray:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172638;font-family:"Arial Nova Cond","Arial Narrow",Arial,sans-serif}
+.screen{display:none;min-height:100vh;padding:24px}.screen.active{display:flex}
+#start{align-items:center;justify-content:center}
+.panel{background:white;border-radius:18px;box-shadow:0 8px 30px #1c35501a;width:min(780px,100%);padding:34px;position:relative}
+.center{text-align:center}.school-title{font-size:clamp(23px,4vw,34px);font-weight:bold;line-height:1.25;margin:0;color:#174b83}
+.school-sub{font-size:22px;margin:10px 0 4px}.year{font-size:20px;margin:0 0 25px}
+.form-grid{max-width:500px;margin:0 auto;text-align:left}.field{margin:13px 0}.field label{display:block;font-size:17px;margin-bottom:6px}.field input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:16px inherit}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:9px;padding:11px 17px;font-size:16px;font-weight:600}
+.primary{background:var(--blue);color:white}.secondary{background:#e8edf3;color:#26384c}.warning{background:#fff2dc;color:#8b5100}
+.creator{position:absolute;right:20px;bottom:15px;font-size:13px;color:#667085}
+.error{display:none;color:#c62828;text-align:center;margin-top:12px}
+#quiz{flex-direction:column;max-width:1100px;margin:auto;width:100%;gap:16px}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:white;padding:16px 20px;border-radius:14px}
+.timer{font-size:20px;font-weight:bold;color:#a53b25}.number-nav{display:flex;gap:8px;flex-wrap:wrap}
+.num{width:42px;height:42px;padding:0;background:#e5e7eb;color:#374151;border:2px solid transparent}
+.num.done{background:#38a169;color:white}.num.current{border-color:#174b83;box-shadow:0 0 0 2px #c5ddf5}.num.flag{background:#f5b942;color:#4b3400}
+.question-card{background:white;padding:26px;border-radius:14px;flex:1}
+.q-meta{font-size:14px;color:#637083;margin-bottom:12px}.stimulus,.question,.instruction,.option,.category-table{font-size:11pt;line-height:1.55}
+.stimulus{background:#f7f9fc;border-left:4px solid #7aa7d7;padding:15px;margin-bottom:18px;white-space:pre-line}
+.question{font-weight:bold;margin:12px 0}.instruction{font-style:italic;color:#555;margin:8px 0 14px}
+.options{display:grid;gap:10px;margin-top:15px}.option{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid #d5dde7;border-radius:10px;cursor:pointer}
+.option.selected{background:#e5f1ff;border-color:#2e6fae}.choice{width:27px;height:27px;flex:0 0 27px;border:2px solid #718096;display:grid;place-items:center;color:#174b83;font-weight:bold;background:white}
+.choice.circle{border-radius:50%}.choice.square{border-radius:4px}.selected .choice{background:#174b83;color:white;border-color:#174b83}
+.category-table{width:100%;border-collapse:collapse;margin-top:15px}.category-table th,.category-table td{border:1px solid #b9c6d5;padding:12px;text-align:center}.category-table th{background:#eaf1f8}.category-table td:first-child{text-align:left;width:70%}.cell-choice{width:28px;height:28px;border:1px solid #8492a6;border-radius:4px;background:white;color:#174b83;font-size:18px;padding:0}.cell-choice.selected{background:#d9edff;border-color:#174b83}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.right-actions{display:flex;gap:10px}
+#result{align-items:center;justify-content:center;text-align:center}.result-score{font-size:52px;font-weight:bold;color:#174b83;margin:16px}
+.modal-back{position:fixed;inset:0;background:#14243888;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{background:white;border-radius:16px;padding:26px;width:min(520px,100%);box-shadow:0 15px 50px #0003}.modal h2{margin-top:0;color:#174b83}.modal p{line-height:1.55}.modal .primary{width:100%;margin-top:14px}
+@media(max-width:600px){.screen{padding:12px}.panel{padding:24px 18px}.question-card{padding:16px}.quiz-head{padding:12px}.actions{flex-wrap:wrap}.creator{position:static;text-align:right;margin-top:22px}}
+</style>
+</head>
+<body>
+<section id="start" class="screen active">
+ <div class="panel">
+  <header class="center">
+   <h1 class="school-title">Latihan Asesmen Sumatif Kelas 4</h1>
+   <p class="school-sub">UPT SD Negeri Ronggomulyo 1 Tuban</p>
+   <p class="year">Tahun 2026</p>
+  </header>
+  <form id="identity" class="form-grid">
+   <div class="field"><label for="nama">Nama</label><input id="nama" required autocomplete="name"></div>
+   <div class="field"><label for="nisn">NISN</label><input id="nisn" required inputmode="numeric"></div>
+   <div class="field"><label for="token">Token</label><input id="token" required autocomplete="off" placeholder="Masukkan token latihan"></div>
+   <button class="primary" type="submit" style="width:100%;margin-top:10px">Mulai Latihan</button>
+   <p id="tokenError" class="error">Maaf, token yang Anda masukkan salah. Silahkan ulangi kembali.</p>
+  </form>
+  <div class="creator">dibuat oleh: Sri Umaiyah</div>
+ </div>
+</section>
+
+<section id="quiz" class="screen">
+ <div class="quiz-head">
+  <div><strong>Latihan Asesmen Sumatif Kelas 4</strong><br><small id="studentLabel"></small></div>
+  <div class="number-nav" id="numberNav" aria-label="Navigasi nomor soal"></div>
+  <div class="timer" id="timer">05:00</div>
+ </div>
+ <article class="question-card" id="questionCard"></article>
+</section>
+
+<section id="result" class="screen">
+ <div class="panel">
+  <h1 class="school-title">Selamat!</h1>
+  <p style="font-size:20px">Anda telah menyelesaikan Latihan Asesmen Sumatif.</p>
+  <p>Nilai yang Anda dapatkan adalah</p>
+  <div class="result-score" id="score">0,00</div>
+  <p id="resultDetail"></p>
+  <button class="primary" onclick="location.reload()">Kembali ke Halaman Awal</button>
+  <div class="creator">dibuat oleh: Sri Umaiyah</div>
+ </div>
+</section>
+
+<div class="modal-back" id="instructionModal">
+ <div class="modal">
+  <h2>Konfirmasi Identitas</h2>
+  <p id="identitySummary"></p>
+  <h3>Petunjuk Pengerjaan</h3>
+  <p>a). Soal terdiri dari 3 butir soal dengan waktu mengerjakan maksimal 5 menit.</p>
+  <p>b). Periksa kembali jawaban Anda. Pastikan Anda menjawab dengan benar.</p>
+  <p><strong>Selamat mengerjakan!</strong></p>
+  <button class="primary" id="readyBtn">Saya Mengerti, Saya Siap Mengerjakan</button>
+ </div>
+</div>
+<div class="modal-back" id="finishModal">
+ <div class="modal">
+  <h2>Selesaikan latihan?</h2>
+  <p>Pastikan Anda sudah memeriksa jawaban. Setelah selesai, jawaban tidak dapat diubah.</p>
+  <div style="display:flex;gap:10px"><button class="secondary" id="continueBtn">Periksa Lagi</button><button class="primary" id="confirmFinish">Selesai</button></div>
+ </div>
+</div>
+
+<script>
+const questions=[
+ {type:"single",stimulus:"Setiap pagi, Rina berangkat ke sekolah untuk belajar. Di sekolah, Rina mendapatkan kesempatan menggunakan buku perpustakaan untuk menambah pengetahuan.",prompt:"Hak Rina sebagai siswa berdasarkan ilustrasi tersebut adalah ....",options:["Menjaga kebersihan ruang perpustakaan","Memperoleh kesempatan menggunakan buku perpustakaan","Mengembalikan buku sesuai waktu peminjaman","Merapikan buku setelah selesai digunakan"],answer:[1]},
+ {type:"multi",stimulus:"Setiap hari, Nina mendapatkan kasih sayang dan perhatian dari kedua orang tuanya. Nina juga diberikan kesempatan untuk bermain dan belajar di rumah. Sebagai seorang anak, Nina harus melaksanakan kewajibannya dalam keluarga.",prompt:"Berdasarkan cerita tersebut, tindakan yang menunjukkan kewajiban Nina di rumah adalah ....",instruction:"Pilihlah lebih dari satu jawaban yang benar!",options:["Membantu orang tua membersihkan rumah.","Mendapatkan perlindungan dari orang tua.","Menghormati dan menaati nasihat orang tua.","Mendapatkan makanan dan tempat tinggal."],answer:[0,2]},
+ {type:"category",stimulus:"Setiap hari, siswa kelas IV SD Negeri Melati melaksanakan kegiatan belajar dengan tertib. Mereka mendapatkan hak untuk memperoleh pelajaran dari guru, menggunakan fasilitas sekolah, serta menyampaikan pendapat saat berdiskusi. Selain itu, setiap siswa berhak mendapatkan lingkungan belajar yang bersih, aman, dan nyaman. Namun, hak tersebut harus diimbangi dengan pelaksanaan kewajiban. Sebelum pelajaran dimulai, siswa melaksanakan piket sesuai jadwal untuk menjaga kebersihan kelas. Mereka juga harus menaati tata tertib sekolah, menghormati guru, dan menghargai teman. Ketika menggunakan buku perpustakaan, siswa wajib merawat dan mengembalikannya tepat waktu. Semua siswa harus memahami bahwa hak dan kewajiban perlu dilaksanakan secara seimbang. Dengan demikian, kegiatan belajar dapat berlangsung dengan nyaman, tertib, dan menyenangkan bagi seluruh warga sekolah.",prompt:"Berdasarkan teks tersebut, tentukan benar atau salah setiap pernyataan tentang hak dan kewajiban siswa berikut ini!",rows:["Mendapatkan pelajaran dari guru merupakan salah satu hak siswa di sekolah.","Melaksanakan piket kelas sesuai jadwal merupakan hak siswa yang harus diterima.","Merawat buku perpustakaan dan menaati tata tertib merupakan kewajiban siswa di sekolah."],answer:["Benar","Salah","Benar"]}
+];
+let answers=[null,null,[null,null,null]],current=0,seconds=300,interval=null,student={};
+const $=id=>document.getElementById(id);
+$("identity").addEventListener("submit",e=>{
+ e.preventDefault();student={nama:$("nama").value.trim(),nisn:$("nisn").value.trim(),token:$("token").value.trim()};
+ if(student.token.toUpperCase()!=="ASAS"){$("tokenError").style.display="block";try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=440;g.gain.value=.12;o.start();o.stop(a.currentTime+.35)}catch(_){}return}
+ $("tokenError").style.display="none";$("identitySummary").innerHTML="<strong>Nama:</strong> "+escapeHtml(student.nama)+"<br><strong>NISN:</strong> "+escapeHtml(student.nisn);
+ $("instructionModal").style.display="flex";
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("readyBtn").onclick=()=>{$("instructionModal").style.display="none";$("start").classList.remove("active");$("quiz").classList.add("active");$("studentLabel").textContent=student.nama+" • NISN "+student.nisn;render();interval=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(interval);finish()}},1000)};
+function updateTimer(){let m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(seconds<=60)$("timer").style.color="#c62828"}
+function renderNav(){let nav=$("numberNav");nav.innerHTML="";questions.forEach((q,i)=>{let b=document.createElement("button");b.className="num"+(isDone(i)?" done":"")+(i===current?" current":"")+(isFlagged(i)?" flag":"");b.textContent=i+1;b.title=isDone(i)?"Sudah dijawab":isFlagged(i)?"Ragu-ragu":"Belum dijawab";b.onclick=()=>{current=i;render()};nav.appendChild(b)})}
+let flagged=[false,false,false];
+function isDone(i){return qAnswered(i)}function qAnswered(i){if(i===2)return answers[2].some(v=>v!==null);return Array.isArray(answers[i])&&answers[i].length>0}
+function isFlagged(i){return flagged[i]}
+function render(){renderNav();let q=questions[current],c=$("questionCard");let out=`<div class="q-meta">Soal ${current+1} dari 3</div><div class="stimulus">${q.stimulus}</div><div class="question">${q.prompt}</div>`;
+ if(q.instruction)out+=`<div class="instruction">${q.instruction}</div>`;
+ if(q.type==="single"||q.type==="multi"){out+='<div class="options">';q.options.forEach((op,j)=>{let sel=answers[current]&&answers[current].includes(j);out+=`<div class="option ${sel?"selected":""}" data-index="${j}"><span class="choice ${q.type==="single"?"circle":"square"}">${q.type==="single"?"ABCD"[j]:sel?"✓":""}</span><span>${op}</span></div>`});out+='</div>'}
+ else{out+='<table class="category-table"><thead><tr><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr></thead><tbody>';q.rows.forEach((row,i)=>{out+=`<tr><td>${row}</td>${["Benar","Salah"].map(val=>`<td><button class="cell-choice ${answers[2][i]===val?"selected":""}" data-row="${i}" data-value="${val}" aria-label="${val} untuk pernyataan ${i+1}">${answers[2][i]===val?"✓":""}</button></td>`).join("")}</tr>`});out+="</tbody></table>"}
+ out+=`<div class="actions"><button class="secondary" id="skip">Lewati</button><div class="right-actions"><button class="warning" id="doubt">${flagged[current]?"Batalkan Ragu-ragu":"Ragu-ragu"}</button>${current===2?'<button class="primary" id="finish">Selesai</button>':''}</div></div>`;
+ c.innerHTML=out;
+ c.querySelectorAll(".option").forEach(el=>el.onclick=()=>{let j=+el.dataset.index;if(q.type==="single")answers[current]=[j];else{if(!Array.isArray(answers[current]))answers[current]=[];answers[current]=answers[current].includes(j)?answers[current].filter(x=>x!==j):[...answers[current],j]}render()});
+ c.querySelectorAll(".cell-choice").forEach(el=>el.onclick=()=>{answers[2][+el.dataset.row]=el.dataset.value;render()});
+ $("skip").onclick=()=>{flagged[current]=false;if(current<2){current++;render()}else render()};
+ $("doubt").onclick=()=>{flagged[current]=!flagged[current];renderNav();$("doubt").textContent=flagged[current]?"Batalkan Ragu-ragu":"Ragu-ragu"};
+ if($("finish"))$("finish").onclick=()=>{$("finishModal").style.display="flex"};
+}
+$("continueBtn").onclick=()=>{$("finishModal").style.display="none"};
+$("confirmFinish").onclick=()=>{$("finishModal").style.display="none";finish()};
+function finish(){clearInterval(interval);let correct=0;questions.forEach((q,i)=>{if(i===2){if(answers[2].every((v,j)=>v===q.answer[j]))correct++}else{let a=answers[i]||[];if(a.length===q.answer.length&&q.answer.every(v=>a.includes(v)))correct++}});
+ let score=(correct*100/3).toFixed(2).replace(".",",");$("quiz").classList.remove("active");$("result").classList.add("active");$("score").textContent=score;$("resultDetail").textContent="Jawaban benar: "+correct+" dari 3 soal."; }
+</script>
+</body>
+</html>
